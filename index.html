@@ -1,14 +1,20 @@
 <!DOCTYPE html>
-<html lang="sr">
+<html lang="sr-Latn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>aisrb.rs - Na prodaju / For Sale</title>
+    <meta name="description" content="Domen aisrb.rs je na prodaju. Pošaljite ponudu. The domain aisrb.rs is for sale. Make an offer.">
+    <link rel="canonical" href="https://aisrb.rs/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aisrb.rs/">
+    <meta property="og:title" content="aisrb.rs je na prodaju / is for sale">
+    <meta property="og:description" content="Pošaljite ponudu. Make an offer.">
     <style>
         body {
             font-family: Arial, sans-serif;
             background-color: #f4f7f6;
-            color: #333;
+            color: #444;
             text-align: center;
             padding: 50px 20px;
             margin: 0;
@@ -16,58 +22,67 @@
         .container {
             max-width: 600px;
             background: #fff;
-            padding: 40px;
+            padding: 40px 30px;
             border-radius: 8px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
             margin: 0 auto;
         }
-        h1 {
-            color: #1a73e8;
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-        .domain {
-            font-weight: bold;
-            color: #202124;
-        }
-        p {
-            font-size: 1.1em;
-            line-height: 1.6;
-            color: #555;
-            margin-bottom: 25px;
-        }
+        h1 { color: #1a73e8; font-size: 2.8em; margin: 0 0 10px; }
+        h2 { color: #202124; font-size: 1.3em; margin: 0 0 15px; }
+        p { font-size: 1.05em; line-height: 1.6; margin: 0 0 20px; }
         .btn {
             display: inline-block;
-            background-color: #1a73e8;
-            color: #fff;
+            font: bold 1em Arial, sans-serif;
             padding: 12px 25px;
-            text-decoration: none;
+            margin: 0 4px 10px;
+            border: 2px solid #1a73e8;
             border-radius: 4px;
-            font-weight: bold;
-            transition: background 0.2s;
+            background: #1a73e8;
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
         }
-        .btn:hover {
-            background-color: #1557b0;
-        }
-        .en {
-            margin-top: 30px;
-            border-top: 1px solid #eee;
-            padding-top: 20px;
-            font-size: 0.95em;
-            color: #666;
-        }
+        .btn:hover { background: #1557b0; border-color: #1557b0; }
+        .btn.alt { background: #fff; color: #1a73e8; }
+        .btn.alt:hover { background: #eef4fd; }
+        .btn:focus-visible { outline: 3px solid #202124; outline-offset: 2px; }
+        .email { font-weight: bold; color: #202124; user-select: all; overflow-wrap: anywhere; }
+        .en { margin-top: 25px; border-top: 1px solid #e5e5e5; padding-top: 25px; }
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>aisrb.rs</h1>
-        <p>Ovaj internet domen <strong>je na prodaju</strong>.</p>
-        <p>Ukoliko ste zainteresovani za kupovinu ovog domena za vaš projekat, startap ili kompaniju, kontaktirajte nas putem email adrese: <strong>dragic.marko@yahoo.com</strong></p>
-       
-        
-        <div class="en">
-            <p>This domain name is <strong>for sale</strong>. If you are interested in acquiring this domain for your business or project, please feel free to reach out via email.</p>
-        </div>
-    </div>
+
+        <section>
+            <h2>Ovaj domen je na prodaju</h2>
+            <p>Zainteresovani ste za svoj projekat, startap ili kompaniju? Pošaljite ponudu na:<br>
+                <span class="email">dragic.marko@yahoo.com</span></p>
+            <a class="btn" href="mailto:dragic.marko@yahoo.com?subject=Ponuda%20za%20domen%20aisrb.rs">Pošaljite ponudu</a>
+            <button class="btn alt" type="button" data-done="Adresa je kopirana">Kopirajte adresu</button>
+            <p>Posle dogovora o ceni, vlasništvo se prenosi na kupca preko ovlašćenog registra RNIDS-a.</p>
+        </section>
+
+        <section class="en" lang="en">
+            <h2>This domain is for sale</h2>
+            <p>Interested in it for your business or project? Send your offer to:<br>
+                <span class="email">dragic.marko@yahoo.com</span></p>
+            <a class="btn" href="mailto:dragic.marko@yahoo.com?subject=Offer%20for%20aisrb.rs">Make an offer</a>
+            <button class="btn alt" type="button" data-done="Address copied">Copy address</button>
+            <p>Once a price is agreed, ownership is transferred to the buyer through an accredited RNIDS registrar.</p>
+        </section>
+    </main>
+    <script>
+        document.querySelectorAll('button[data-done]').forEach(function (b) {
+            var label = b.textContent;
+            b.addEventListener('click', function () {
+                if (!navigator.clipboard) return;
+                navigator.clipboard.writeText(['dragic.marko', 'yahoo.com'].join('@')).then(function () {
+                    b.textContent = b.dataset.done;
+                    setTimeout(function () { b.textContent = label; }, 2500);
+                }).catch(function () {});
+            });
+        });
+    </script>
 </body>
 </html>
